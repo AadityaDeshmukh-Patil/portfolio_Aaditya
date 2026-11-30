@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aaditya Deshmukh Patil — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- Scroll track for stages 1 & 2 -->
+  <div class="scroll-track" id="scrollTrack">
+    <div class="fixed-stage" id="fixedStage" aria-label="Portfolio Hero">
+
+      <!-- Stage 1 -->
+      <div class="stage1-wrap" id="stage1Wrap">
+        <img src="./assets/photo1-bg.jpg" alt="Cream textured paper background" class="layer layer-bg"
+          draggable="false" />
+        <img src="./assets/aaditya-text.png" alt="AADITYA" class="layer layer-name" id="aadityaName"
+          draggable="false" />
+        <img src="./assets/photo1-cutout.png" alt="Aaditya Deshmukh Patil portrait" class="layer layer-fg"
+          draggable="false" />
+        <div class="scroll-indicator" id="scrollIndicator" aria-hidden="true">
+          <span>Scroll to explore ↓</span>
+        </div>
+      </div>
+
+      <!-- Stage 2 -->
+      <div class="stage2-wrap" id="stage2Wrap" aria-hidden="true">
+        <img src="./assets/photo2-matrix.jpg" alt="Aaditya LED-matrix portrait" class="layer layer-photo2"
+          draggable="false" />
+        <span class="stage2-side-label stage2-side-label--left" aria-hidden="true">PORTFOLIO</span>
+        <span class="stage2-side-label stage2-side-label--right" aria-hidden="true">PORTFOLIO</span>
+
+        <button id="cursor-explore-btn" class="explore-pill-btn" type="button" aria-haspopup="dialog"
+          aria-controls="stage3Panel">
+          <span>Click here to explore the portfolio</span>
+          <span class="plus-circle" aria-hidden="true">+</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       Stage 3 — Full-screen vertical app feed
+       ═══════════════════════════════════════════ -->
+  <div class="stage3-overlay" id="stage3Panel" role="dialog" aria-modal="true" aria-label="Aaditya — Portfolio Feed"
+    aria-hidden="true">
+
+    <!-- Flowing Geometric Wing Waves Background -->
+    <svg class="energy-waves-bg" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true"
+      xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="wingRibbonGrad" x1="100%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="rgba(246, 211, 153, 0)" />
+          <stop offset="18%" stop-color="rgba(246, 211, 153, 0.45)" />
+          <stop offset="45%" stop-color="rgba(96, 165, 250, 0.38)" />
+          <stop offset="70%" stop-color="rgba(129, 140, 248, 0.34)" />
+          <stop offset="88%" stop-color="rgba(167, 139, 250, 0.24)" />
+          <stop offset="100%" stop-color="rgba(167, 139, 250, 0)" />
+        </linearGradient>
+        <filter id="wingGlow" x="-15%" y="-15%" width="130%" height="130%">
+          <feGaussianBlur stdDeviation="8" />
+        </filter>
+      </defs>
+      <g class="wing-wave-group" fill="none" stroke="url(#wingRibbonGrad)" filter="url(#wingGlow)">
+        <path class="wing-wave" stroke-width="14" opacity="0.35"
+          d="M 1480,4  C 1100,104 860,384 460,504 C 220,574 80,724 -40,884" />
+        <path class="wing-wave" stroke-width="6" opacity="0.55"
+          d="M 1480,22 C 1100,122 860,402 460,522 C 220,592 80,742 -40,902" />
+        <path class="wing-wave" stroke-width="2.5" opacity="0.85"
+          d="M 1480,40 C 1100,140 860,420 460,540 C 220,610 80,760 -40,920" />
+        <path class="wing-wave" stroke-width="8" opacity="0.45"
+          d="M 1480,58 C 1100,158 860,438 460,558 C 220,628 80,778 -40,938" />
+        <path class="wing-wave" stroke-width="3" opacity="0.75"
+          d="M 1480,76 C 1100,176 860,456 460,576 C 220,646 80,796 -40,956" />
+        <path class="wing-wave" stroke-width="11" opacity="0.30"
+          d="M 1480,94 C 1100,194 860,474 460,594 C 220,664 80,814 -40,974" />
+      </g>
+    </svg>
+
+    <!-- Floating top-right Stage 3 controls -->
+    <div class="stage3-controls">
+      <button type="button" class="stage3-ctrl-btn" id="themeToggleBtn" aria-pressed="false">
+        ☀ Off-White
+      </button>
+      <button type="button" class="back-btn" id="backBtn" aria-label="Back (Esc)">
+        ↑ Back
+      </button>
+    </div>
+
+    <!-- Sticky Stage 3 section navigation -->
+    <nav class="stage3-nav" id="stage3Nav" aria-label="Portfolio sections">
+      <div class="stage3-nav-links">
+        <a href="#about-me" class="stage3-nav-link" data-section="about-me">About</a>
+        <a href="#skills" class="stage3-nav-link" data-section="skills">Skills</a>
+        <a href="#sai-contributions" class="stage3-nav-link" data-section="sai-contributions">Open-Source</a>
+        <a href="#projects" class="stage3-nav-link" data-section="projects">Projects</a>
+        <a href="#education-achievements" class="stage3-nav-link" data-section="education-achievements">Education</a>
+        <a href="#contact" class="stage3-nav-link" data-section="contact">Contact</a>
+      </div>
+    </nav>
+
+    <!-- ─── Vertical staggered feed ─── -->
+    <div class="app-feed" id="appFeed">
+      <div class="feed-col">
+
+        <!-- ════ Row 01 — About Me (LEFT, odd) ════ -->
+        <div class="card-slot card-slot--left" id="about-me">
+          <svg class="corner-svg corner-tr" width="64" height="64" shape-rendering="crispEdges"
+            xmlns="http://www.w3.org/2000/svg">
+            <rect x="0" y="0" width="8" height="8" fill="#94a3b8" opacity="0.80" />
+            <rect x="8" y="0" width="8" height="8" fill="#cbd5e1" opacity="0.70" />
+            <rect x="16" y="0" width="8" height="8" fill="#f3d5a5" class="px-shimmer" opacity="0.55" />
+            <rect x="24" y="0" width="8" height="8" fill="#475569" opacity="0.40" />
+            <rect x="0" y="8" width="8" height="8" fill="#475569" opacity="0.55" />
+            <rect x="8" y="8" width="8" height="8" fill="#94a3b8" opacity="0.45" />
+            <rect x="16" y="8" width="8" height="8" fill="#1e293b" opacity="0.30" />
+            <rect x="0" y="16" width="8" height="8" fill="#f3d5a5" class="px-shimmer" opacity="0.38" />
+            <rect x="8" y="16" width="8" height="8" fill="#475569" opacity="0.28" />
+            <rect x="0" y="24" width="8" height="8" fill="#1e293b" opacity="0.25" />
+          </svg>
+          <svg class="corner-svg corner-bl" width="64" height="64" shape-rendering="crispEdges"
+            xmlns="http://www.w3.org/2000/svg">
+            <rect x="0" y="40" width="8" height="8" fill="#1e293b" opacity="0.25" />
+            <rect x="0" y="32" width="8" height="8" fill="#f3d5a5" class="px-shimmer" opacity="0.38" />
+            <rect x="8" y="40" width="8" height="8" fill="#475569" opacity="0.28" />
+            <rect x="0" y="48" width="8" height="8" fill="#475569" opacity="0.55" />
+            <rect x="8" y="48" width="8" height="8" fill="#94a3b8" opacity="0.45" />
+            <rect x="16" y="48" width="8" height="8" fill="#1e293b" opacity="0.30" />
+            <rect x="0" y="56" width="8" height="8" fill="#94a3b8" opacity="0.80" />
+            <rect x="8" y="56" width="8" height="8" fill="#cbd5e1" opacity="0.70" />
+            <rect x="16" y="56" width="8" height="8" fill="#f3d5a5" class="px-shimmer" opacity="0.55" />
+            <rect x="24" y="56" width="8" height="8" fill="#475569" opacity="0.40" />
+          </svg>
+
+          <article class="glass-row-card" style="--row-index:0; --card-tilt:-2deg;">
+            <span class="row-eyebrow">01 · About Me</span>
+            <h1 class="row-title">Aaditya Udaysinha Deshmukh Patil</h1>
+            <p class="row-subtitle">1st Year Undergraduate · Computer Science, AI &amp; ML · Newton School of
+              Technology, Pune</p>
+            <div class="row-body">
+              <p>I am Aaditya Udaysinha Deshmukh Patil, a first-year undergraduate pursuing Computer Science, Artificial
+                Intelligence, and Machine Learning at Newton School of Technology in Pune. My technical focus spans
+                backend web development with Python and Flask, Linux command-line workflows, and algorithmic
+                problem-solving. Through open-source coursework and hackathons, I have contributed to shared
+                repositories and built working software prototypes using Python, HTML, SQLite, and feature-flagging
+                tools. I am currently seeking software engineering and AI/ML internship opportunities where I can
+                contribute to production codebases and build practical tools.</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- ════ Row 02 — Skills (RIGHT, even) ════ -->
+        <div class="card-slot card-slot--right" id="skills">
+          <svg class="corner-svg corner-tl" width="64" height="64" shape-rendering="crispEdges"
+            xmlns="http://www.w3.org/2000/svg">
+            <rect x="32" y="0" width="8" height="8" fill="#475569" opacity="0.40" />
+            <rect x="40" y="0" width="8" height="8" fill="#f3d5a5" class="px-shimmer" opacity="0.55" />
+            <rect x="48" y="0" width="8" height="8" fill="#cbd5e1" opacity="0.70" />
+            <rect x="56" y="0" width="8" height="8" fill="#94a3b8" opacity="0.80" />
+            <rect x="40" y="8" width="8" height="8" fill="#1e293b" opacity="0.30" />
+            <rect x="48" y="8" width="8" height="8" fill="#94a3b8" opacity="0.45" />
+            <rect x="56" y="8" width="8" height="8" fill="#475569" opacity="0.55" />
+            <rect x="48" y="16" width="8" height="8" fill="#475569" opacity="0.28" />
+            <rect x="56" y="16" width="8" height="8" fill="#f3d5a5" class="px-shimmer" opacity="0.38" />
+            <rect x="56" y="24" width="8" height="8" fill="#1e293b" opacity="0.25" />
+          </svg>
+          <svg class="corner-svg corner-br" width="64" height="64" shape-rendering="crispEdges"
+            xmlns="http://www.w3.org/2000/svg">
+            <rect x="56" y="40" width="8" height="8" fill="#1e293b" opacity="0.25" />
+            <rect x="48" y="32" width="8" height="8" fill="#475569" opacity="0.28" />
+            <rect x="56" y="32" width="8" height="8" fill="#f3d5a5" class="px-shimmer" opacity="0.38" />
+            <rect x="40" y="48" width="8" height="8" fill="#1e293b" opacity="0.30" />
+            <rect x="48" y="48" width="8" height="8" fill="#94a3b8" opacity="0.45" />
+            <rect x="56" y="48" width="8" height="8" fill="#475569" opacity="0.55" />
+            <rect x="32" y="56" width="8" height="8" fill="#475569" opacity="0.40" />
+            <rect x="40" y="56" width="8" height="8" fill="#f3d5a5" class="px-shimmer" opacity="0.55" />
+            <rect x="48" y="56" width="8" height="8" fill="#cbd5e1" opacity="0.70" />
+            <rect x="56" y="56" width="8" height="8" fill="#94a3b8" opacity="0.80" />
+          </svg>
+
+          <article class="glass-row-card" style="--row-index:1; --card-tilt:2deg;">
+            <span class="row-eyebrow">02 · Skills</span>
+            <h2 class="row-heading">Technical Stack &amp; Applied Proof</h2>
+            <div class="skills-groups">
+              <div class="skill-group">
+                <span class="skill-cat">Languages</span>
+                <div class="skill-pills">
+                  <a href="#project-togglewar" class="skill-pill">Python</a>
+                  <a href="#project-railcare" class="skill-pill">HTML</a>
+                </div>
+              </div>
+              <div class="skill-group">
+                <span class="skill-cat">Frameworks &amp; Backend</span>
+                <div class="skill-pills">
+                  <a href="#project-togglewar" class="skill-pill">Flask</a>
+                  <a href="#project-togglewar" class="skill-pill">SQLite</a>
+                  <a href="#project-togglewar" class="skill-pill">Flagsmith (Feature Flags &amp; A/B Testing)</a>
+                </div>
+              </div>
+              <div class="skill-group">
+                <span class="skill-cat">Tools &amp; Platforms</span>
+                <div class="skill-pills">
+                  <a href="#sai-contributions" class="skill-pill">Git</a>
+                  <a href="#sai-contributions" class="skill-pill">GitHub</a>
+                  <a href="#sai-contributions" class="skill-pill">Linux Command Line</a>
+                  <a href="https://codeforces.com/profile/AadityaDeshmukhPatil" target="_blank"
+                    rel="noopener noreferrer" class="skill-pill">Competitive Programming (Codeforces) ↗</a>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- ════ Row 03 — S&AI Open-Source Contributions (CENTERED) ════ -->
+        <div class="card-slot card-slot--center card-slot--wide" id="sai-contributions">
+          <svg class="corner-svg corner-tr" width="64" height="64" shape-rendering="crispEdges"
+            xmlns="http://www.w3.org/2000/svg">
+            <rect x="0" y="0" width="8" height="8" fill="#94a3b8" opacity="0.80" />
+            <rect x="8" y="0" width="8" height="8" fill="#f3d5a5" class="px-shimmer" opacity="0.60" />
+            <rect x="16" y="0" width="8" height="8" fill="#cbd5e1" opacity="0.50" />
+            <rect x="0" y="8" width="8" height="8" fill="#475569" opacity="0.55" />
+            <rect x="8" y="8" width="8" height="8" fill="#94a3b8" opacity="0.38" />
+            <rect x="0" y="16" width="8" height="8" fill="#f3d5a5" class="px-shimmer" opacity="0.35" />
+            <rect x="0" y="24" width="8" height="8" fill="#1e293b" opacity="0.22" />
+          </svg>
+          <svg class="corner-svg corner-bl" width="64" height="64" shape-rendering="crispEdges"
+            xmlns="http://www.w3.org/2000/svg">
+            <rect x="0" y="40" width="8" height="8" fill="#1e293b" opacity="0.22" />
+            <rect x="0" y="48" width="8" height="8" fill="#f3d5a5" class="px-shimmer" opacity="0.35" />
+            <rect x="8" y="48" width="8" height="8" fill="#94a3b8" opacity="0.38" />
+            <rect x="0" y="56" width="8" height="8" fill="#475569" opacity="0.55" />
+            <rect x="8" y="56" width="8" height="8" fill="#f3d5a5" class="px-shimmer" opacity="0.60" />
+            <rect x="16" y="56" width="8" height="8" fill="#cbd5e1" opacity="0.50" />
+            <rect x="24" y="56" width="8" height="8" fill="#94a3b8" opacity="0.80" />
+          </svg>
+
+          <article class="glass-row-card" style="--row-index:2; --card-tilt:0deg;">
+            <span class="row-eyebrow">03 · S&amp;AI Open-Source Contributions</span>
+            <div class="sai-section-head">
+              <h2 class="row-heading">S&amp;AI Open-Source Contributions</h2>
+              <button type="button" class="stage3-ctrl-btn sai-toggle-all-btn" id="saiToggleAllBtn"
+                aria-expanded="false">
+                Expand All
+              </button>
+            </div>
+
+            <div class="sai-meta-bar">
+              <div class="sai-meta-item">
+                <span class="meta-label">Repository</span>
+                <a href="https://github.com/S-AI-Projects/30-seconds-of-code" target="_blank" rel="noopener noreferrer"
+                  class="meta-link">S-AI-Projects/30-seconds-of-code ↗</a>
+              </div>
+              <div class="sai-meta-item">
+                <span class="meta-label">Working Branch</span>
+                <code class="meta-code">student/e26b07f0832</code>
+              </div>
+              <div class="sai-meta-item">
+                <span class="meta-label">GitHub Account</span>
+                <a href="https://github.com/AadityaDeshmukh-Patil" target="_blank" rel="noopener noreferrer"
+                  class="meta-link">AadityaDeshmukh-Patil ↗</a>
+              </div>
+            </div>
+
+            <div class="sai-tasks-grid">
+              <div class="sai-task-card">
+                  <div class="sai-task-top">
+                    <div class="sai-task-title-wrap">
+                      <span class="sai-task-id">R52-T021</span>
+                      <h3>getSelectedText() DOM Selection · <a
+                          href="https://github.com/S-AI-Projects/30-seconds-of-code/issues/21" target="_blank"
+                          rel="noopener noreferrer" class="issue-link">Issue #21 ↗</a></h3>
+                    </div>
+                    <button type="button" class="sai-expand-btn" aria-expanded="false" aria-controls="sai-details-1"
+                      aria-label="Toggle details for R52-T021">
+                      <span class="sai-expand-label">Details</span>
+                      <span class="sai-expand-chevron" aria-hidden="true">▾</span>
+                    </button>
+                  </div>
+                  <a href="https://github.com/S-AI-Projects/30-seconds-of-code/pull/71" target="_blank"
+                    rel="noopener noreferrer"
+                    class="glass-chip chip-link">https://github.com/S-AI-Projects/30-seconds-of-code/pull/71 ↗</a>
+                  <div class="sai-task-details" id="sai-details-1" aria-hidden="true">
+                    <div class="sai-task-details-inner">
+                      <p><strong>Code Modifications:</strong> Added runnable DOM selection verification and
+                        empty-selection boundary assertions for <code>getSelectedText()</code>, backed by an automated
+                        regression checker (<code>work/R52-T021/check.py</code>).</p>
+                      <p><strong>Technical Rationale:</strong> Prevents silent regressions in browser text-selection
+                        helpers when <code>window.getSelection()</code> is empty or collapsed.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="sai-task-card">
+                    <div class="sai-task-top">
+                      <div class="sai-task-title-wrap">
+                        <span class="sai-task-id">R52-T022</span>
+                        <h3>ESLint &amp; Prettier Precedence · <a
+                            href="https://github.com/S-AI-Projects/30-seconds-of-code/issues/22" target="_blank"
+                            rel="noopener noreferrer" class="issue-link">Issue #22 ↗</a></h3>
+                      </div>
+                      <button type="button" class="sai-expand-btn" aria-expanded="false" aria-controls="sai-details-2"
+                        aria-label="Toggle details for R52-T022">
+                        <span class="sai-expand-label">Details</span>
+                        <span class="sai-expand-chevron" aria-hidden="true">▾</span>
+                      </button>
+                    </div>
+                    <a href="https://github.com/S-AI-Projects/30-seconds-of-code/pull/72" target="_blank"
+                      rel="noopener noreferrer"
+                      class="glass-chip chip-link">https://github.com/S-AI-Projects/30-seconds-of-code/pull/72 ↗</a>
+                    <div class="sai-task-details" id="sai-details-2" aria-hidden="true">
+                      <div class="sai-task-details-inner">
+                        <p><strong>Code Modifications:</strong> Documented ESLint and Prettier rule precedence with
+                          concrete conflicting-format inputs/outputs and a negative-tested verification script
+                          (<code>work/R52-T022/check.py</code>).</p>
+                        <p><strong>Technical Rationale:</strong> Helps developers avoid circular lint-vs-format
+                          conflicts that break CI formatting checks.</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="sai-task-card">
+                      <div class="sai-task-top">
+                        <div class="sai-task-title-wrap">
+                          <span class="sai-task-id">R52-T023</span>
+                          <h3>encodeURI vs encodeURIComponent · <a
+                              href="https://github.com/S-AI-Projects/30-seconds-of-code/issues/23" target="_blank"
+                              rel="noopener noreferrer" class="issue-link">Issue #23 ↗</a></h3>
+                        </div>
+                        <button type="button" class="sai-expand-btn" aria-expanded="false" aria-controls="sai-details-3"
+                          aria-label="Toggle details for R52-T023">
+                          <span class="sai-expand-label">Details</span>
+                          <span class="sai-expand-chevron" aria-hidden="true">▾</span>
+                        </button>
+                      </div>
+                      <a href="https://github.com/S-AI-Projects/30-seconds-of-code/pull/73" target="_blank"
+                        rel="noopener noreferrer"
+                        class="glass-chip chip-link">https://github.com/S-AI-Projects/30-seconds-of-code/pull/73 ↗</a>
+                      <div class="sai-task-details" id="sai-details-3" aria-hidden="true">
+                        <div class="sai-task-details-inner">
+                          <p><strong>Code Modifications:</strong> Added side-by-side runnable examples and mutation
+                            tests contrasting <code>encodeURI</code> and <code>encodeURIComponent</code> on reserved
+                            delimiters (<code>?</code>, <code>&amp;</code>, <code>/</code>, <code>=</code>).</p>
+                          <p><strong>Technical Rationale:</strong> Protects users from broken query strings and
+                            double-encoded URLs when encoding full URLs versus individual query parameter values.</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="sai-task-card">
+                        <div class="sai-task-top">
+                          <div class="sai-task-title-wrap">
+                            <span class="sai-task-id">R52-T024</span>
+                            <h3>TF-IDF Inverted-Index Scoring · <a
+                                href="https://github.com/S-AI-Projects/30-seconds-of-code/issues/24" target="_blank"
+                                rel="noopener noreferrer" class="issue-link">Issue #24 ↗</a></h3>
+                          </div>
+                          <button type="button" class="sai-expand-btn" aria-expanded="false"
+                            aria-controls="sai-details-4" aria-label="Toggle details for R52-T024">
+                            <span class="sai-expand-label">Details</span>
+                            <span class="sai-expand-chevron" aria-hidden="true">▾</span>
+                          </button>
+                        </div>
+                        <a href="https://github.com/S-AI-Projects/30-seconds-of-code/pull/75" target="_blank"
+                          rel="noopener noreferrer"
+                          class="glass-chip chip-link">https://github.com/S-AI-Projects/30-seconds-of-code/pull/75 ↗</a>
+                        <div class="sai-task-details" id="sai-details-4" aria-hidden="true">
+                          <div class="sai-task-details-inner">
+                            <p><strong>Code Modifications:</strong> Reproduced the worked TF-IDF inverted-index scoring
+                              example, added zero-match boundary assertions, and added a mutation-tested checker
+                              (<code>work/R52-T024/check.py</code>).</p>
+                            <p><strong>Technical Rationale:</strong> Ensures search-ranking weights and missing-term
+                              lookups remain accurate without NaN or division-by-zero regressions.</p>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="sai-task-card">
+                          <div class="sai-task-top">
+                            <div class="sai-task-title-wrap">
+                              <span class="sai-task-id">R52-T025</span>
+                              <h3>Sync vs Async Callbacks · <a
+                                  href="https://github.com/S-AI-Projects/30-seconds-of-code/issues/25" target="_blank"
+                                  rel="noopener noreferrer" class="issue-link">Issue #25 ↗</a></h3>
+                            </div>
+                            <button type="button" class="sai-expand-btn" aria-expanded="false"
+                              aria-controls="sai-details-5" aria-label="Toggle details for R52-T025">
+                              <span class="sai-expand-label">Details</span>
+                              <span class="sai-expand-chevron" aria-hidden="true">▾</span>
+                            </button>
+                          </div>
+                          <a href="https://github.com/S-AI-Projects/30-seconds-of-code/pull/76" target="_blank"
+                            rel="noopener noreferrer"
+                            class="glass-chip chip-link">https://github.com/S-AI-Projects/30-seconds-of-code/pull/76
+                            ↗</a>
+                          <div class="sai-task-details" id="sai-details-5" aria-hidden="true">
+                            <div class="sai-task-details-inner">
+                              <p><strong>Code Modifications:</strong> Added concrete synchronous vs. asynchronous
+                                callback execution order traces and error-first propagation checks in
+                                <code>callbacks.md</code> with mutation testing.</p>
+                              <p><strong>Technical Rationale:</strong> Clarifies event-loop execution timing so
+                                developers avoid race conditions and swallowed asynchronous errors.</p>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div class="sai-task-card">
+                            <div class="sai-task-top">
+                              <div class="sai-task-title-wrap">
+                                <span class="sai-task-id">R52-T026</span>
+                                <h3>Dynamic &amp; Symbol Object Keys · <a
+                                    href="https://github.com/S-AI-Projects/30-seconds-of-code/issues/26" target="_blank"
+                                    rel="noopener noreferrer" class="issue-link">Issue #26 ↗</a></h3>
+                              </div>
+                              <button type="button" class="sai-expand-btn" aria-expanded="false"
+                                aria-controls="sai-details-6" aria-label="Toggle details for R52-T026">
+                                <span class="sai-expand-label">Details</span>
+                                <span class="sai-expand-chevron" aria-hidden="true">▾</span>
+                              </button>
+                            </div>
+                            <a href="https://github.com/S-AI-Projects/30-seconds-of-code/pull/77" target="_blank"
+                              rel="noopener noreferrer"
+                              class="glass-chip chip-link">https://github.com/S-AI-Projects/30-seconds-of-code/pull/77
+                              ↗</a>
+                            <div class="sai-task-details" id="sai-details-6" aria-hidden="true">
+                              <div class="sai-task-details-inner">
+                                <p><strong>Code Modifications:</strong> Added runnable dynamic-key, property-overwrite,
+                                  and <code>Symbol</code> key examples alongside a mutation-tested regression script
+                                  (<code>work/R52-T026/check.py</code>).</p>
+                                <p><strong>Technical Rationale:</strong> Demonstrates predictable object property
+                                  assignment across computed keys and symbols without unintended key collisions.</p>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div class="sai-task-card">
+                              <div class="sai-task-top">
+                                <div class="sai-task-title-wrap">
+                                  <span class="sai-task-id">R52-T027</span>
+                                  <h3>Regex Validation Boundaries · <a
+                                      href="https://github.com/S-AI-Projects/30-seconds-of-code/issues/27"
+                                      target="_blank" rel="noopener noreferrer" class="issue-link">Issue #27 ↗</a></h3>
+                                </div>
+                                <button type="button" class="sai-expand-btn" aria-expanded="false"
+                                  aria-controls="sai-details-7" aria-label="Toggle details for R52-T027">
+                                  <span class="sai-expand-label">Details</span>
+                                  <span class="sai-expand-chevron" aria-hidden="true">▾</span>
+                                </button>
+                              </div>
+                              <a href="https://github.com/S-AI-Projects/30-seconds-of-code/pull/88" target="_blank"
+                                rel="noopener noreferrer"
+                                class="glass-chip chip-link">https://github.com/S-AI-Projects/30-seconds-of-code/pull/88
+                                ↗</a>
+                              <div class="sai-task-details" id="sai-details-7" aria-hidden="true">
+                                <div class="sai-task-details-inner">
+                                  <p><strong>Code Modifications:</strong> Added boundary test cases for common
+                                    validation patterns and verified positive/negative matches with an automated
+                                    mutant-killing checker (<code>work/R52-T027/check.py</code>).</p>
+                                  <p><strong>Technical Rationale:</strong> Guards widely copied validation regexes
+                                    against false-positive matches and edge-case bypasses.</p>
+                                </div>
+                              </div>
+                            </div>
+
+                            <div class="sai-task-card">
+                                <div class="sai-task-top">
+                                  <div class="sai-task-title-wrap">
+                                    <span class="sai-task-id">R52-T028</span>
+                                    <h3>Proxy [[Construct]] Trap · <a
+                                        href="https://github.com/S-AI-Projects/30-seconds-of-code/issues/28"
+                                        target="_blank" rel="noopener noreferrer" class="issue-link">Issue #28 ↗</a>
+                                    </h3>
+                                  </div>
+                                  <button type="button" class="sai-expand-btn" aria-expanded="false"
+                                    aria-controls="sai-details-8" aria-label="Toggle details for R52-T028">
+                                    <span class="sai-expand-label">Details</span>
+                                    <span class="sai-expand-chevron" aria-hidden="true">▾</span>
+                                  </button>
+                                </div>
+                                <a href="https://github.com/S-AI-Projects/30-seconds-of-code/pull/89" target="_blank"
+                                  rel="noopener noreferrer"
+                                  class="glass-chip chip-link">https://github.com/S-AI-Projects/30-seconds-of-code/pull/89
+                                  ↗</a>
+                                <div class="sai-task-details" id="sai-details-8" aria-hidden="true">
+                                  <div class="sai-task-details-inner">
+                                    <p><strong>Code Modifications:</strong> Reproduced the <code>TypeError</code> when
+                                      extending a <code>Proxy</code> without a <code>construct</code> trap, added a
+                                      working <code>construct</code>-trap/delegation boundary example, and verified with
+                                      <code>check.py</code>.</p>
+                                    <p><strong>Technical Rationale:</strong> Explains internal
+                                      <code>[[Construct]]</code> slot constraints so developers avoid runtime
+                                      instantiation crashes when wrapping classes with <code>Proxy</code>.</p>
+                                  </div>
+                                </div>
+                              </div>
+
+                              <div class="sai-task-card">
+                                  <div class="sai-task-top">
+                                    <div class="sai-task-title-wrap">
+                                      <span class="sai-task-id">R52-T029</span>
+                                      <h3>Arrow Function Prototype &amp; Closures · <a
+                                          href="https://github.com/S-AI-Projects/30-seconds-of-code/issues/29"
+                                          target="_blank" rel="noopener noreferrer" class="issue-link">Issue #29 ↗</a>
+                                      </h3>
+                                    </div>
+                                    <button type="button" class="sai-expand-btn" aria-expanded="false"
+                                      aria-controls="sai-details-9" aria-label="Toggle details for R52-T029">
+                                      <span class="sai-expand-label">Details</span>
+                                      <span class="sai-expand-chevron" aria-hidden="true">▾</span>
+                                    </button>
+                                  </div>
+                                  <a href="https://github.com/S-AI-Projects/30-seconds-of-code/pull/90" target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="glass-chip chip-link">https://github.com/S-AI-Projects/30-seconds-of-code/pull/90
+                                    ↗</a>
+                                  <div class="sai-task-details" id="sai-details-9" aria-hidden="true">
+                                    <div class="sai-task-details-inner">
+                                      <p><strong>Code Modifications:</strong> Reproduced
+                                        <code>square(4) -&gt; 16</code>, added boundary inputs (<code>0</code>,
+                                        <code>-3</code>), inspected <code>.prototype</code> absence vs. regular
+                                        functions, and documented <code>O(1)</code> execution and per-instance closure
+                                        allocation behavior.</p>
+                                      <p><strong>Technical Rationale:</strong> Helps developers avoid memory bloat from
+                                        per-instance arrow methods on classes and prevents <code>TypeError</code> when
+                                        <code>new</code> or <code>.prototype</code> is expected.</p>
+                                    </div>
+                                  </div>
+                                </div>
+
+                                <div class="sai-task-card">
+                                    <div class="sai-task-top">
+                                      <div class="sai-task-title-wrap">
+                                        <span class="sai-task-id">R52-T030</span>
+                                        <h3>createDirIfNotExists Idempotency · <a
+                                            href="https://github.com/S-AI-Projects/30-seconds-of-code/issues/30"
+                                            target="_blank" rel="noopener noreferrer" class="issue-link">Issue #30 ↗</a>
+                                        </h3>
+                                      </div>
+                                      <button type="button" class="sai-expand-btn" aria-expanded="false"
+                                        aria-controls="sai-details-10" aria-label="Toggle details for R52-T030">
+                                        <span class="sai-expand-label">Details</span>
+                                        <span class="sai-expand-chevron" aria-hidden="true">▾</span>
+                                      </button>
+                                    </div>
+                                    <a href="https://github.com/S-AI-Projects/30-seconds-of-code/pull/98"
+                                      target="_blank" rel="noopener noreferrer"
+                                      class="glass-chip chip-link">https://github.com/S-AI-Projects/30-seconds-of-code/pull/98
+                                      ↗</a>
+                                    <div class="sai-task-details" id="sai-details-10" aria-hidden="true">
+                                      <div class="sai-task-details-inner">
+                                        <p><strong>Code Modifications:</strong> Updated the asynchronous
+                                          <code>createDirIfNotExists</code> example to verify initial directory creation
+                                          and the idempotent existing-directory boundary case without throwing
+                                          <code>EEXIST</code>, backed by a mutation-tested checker
+                                          (<code>work/R52-T030/check.py</code>).</p>
+                                        <p><strong>Technical Rationale:</strong> Documents the <code>ENOENT</code> to
+                                          <code>mkdir</code> path and existing-directory short-circuit so users avoid
+                                          <code>EEXIST</code> crashes when safely ensuring directories exist.</p>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+          </article>
+        </div>
+
+        <!-- ════ Row 04 — Projects (LEFT, odd) ════ -->
+        <div class="card-slot card-slot--left card-slot--projects" id="projects">
+          <svg class="corner-svg corner-tr" width="64" height="64" shape-rendering="crispEdges"
+            xmlns="http://www.w3.org/2000/svg">
+            <rect x="0" y="0" width="8" height="8" fill="#94a3b8" opacity="0.80" />
+            <rect x="8" y="0" width="8" height="8" fill="#f3d5a5" class="px-shimmer" opacity="0.60" />
+            <rect x="16" y="0" width="8" height="8" fill="#cbd5e1" opacity="0.50" />
+            <rect x="0" y="8" width="8" height="8" fill="#475569" opacity="0.55" />
+            <rect x="8" y="8" width="8" height="8" fill="#94a3b8" opacity="0.38" />
+            <rect x="0" y="16" width="8" height="8" fill="#f3d5a5" class="px-shimmer" opacity="0.35" />
+            <rect x="0" y="24" width="8" height="8" fill="#1e293b" opacity="0.22" />
+          </svg>
+          <svg class="corner-svg corner-bl" width="64" height="64" shape-rendering="crispEdges"
+            xmlns="http://www.w3.org/2000/svg">
+            <rect x="0" y="40" width="8" height="8" fill="#1e293b" opacity="0.22" />
+            <rect x="0" y="48" width="8" height="8" fill="#f3d5a5" class="px-shimmer" opacity="0.35" />
+            <rect x="8" y="48" width="8" height="8" fill="#94a3b8" opacity="0.38" />
+            <rect x="0" y="56" width="8" height="8" fill="#475569" opacity="0.55" />
+            <rect x="8" y="56" width="8" height="8" fill="#f3d5a5" class="px-shimmer" opacity="0.60" />
+            <rect x="16" y="56" width="8" height="8" fill="#cbd5e1" opacity="0.50" />
+            <rect x="24" y="56" width="8" height="8" fill="#94a3b8" opacity="0.80" />
+          </svg>
+
+          <article class="glass-row-card" style="--row-index:3; --card-tilt:-2deg;">
+            <span class="row-eyebrow">04 · Projects</span>
+            <h2 class="row-heading">Technical Project Overviews</h2>
+            <div class="inner-cards">
+              <div class="inner-card project-card-block" id="project-togglewar">
+                <div class="inner-card-head project-card-head">
+                  <h3 class="project-topic">Project 1: A/B Testing SaaS Signup Application</h3>
+                  <span class="glass-chip">ToggleWar Hackathon</span>
+                </div>
+                <div class="project-meta-list">
+                  <p><strong>Problem Statement:</strong> Teams need a lightweight way to test different signup flows and
+                    measure conversion differences without redeploying application code.</p>
+                  <p><strong>Solution Architecture:</strong> Built a server-rendered web application in Python and Flask
+                    backed by a relational SQLite database, integrated with Flagsmith to evaluate a multivariate
+                    <code>signup_form_type</code> feature flag dynamically and track conversion metrics on a
+                    <code>/stats</code> analytics dashboard.</p>
+                  <p><strong>Tech Stack:</strong> Python, Flask, SQLite, HTML, Flagsmith SDK</p>
+                  <p><strong>Individual Contribution:</strong> Designed the SQLite schema, implemented Flask routes for
+                    variant rendering and submission tracking, integrated Flagsmith multivariate flag evaluation, and
+                    built the <code>/stats</code> analytics view.</p>
+                  <p><strong>My GitHub Repository:</strong> <a
+                      href="https://github.com/AadityaDeshmukh-Patil/toggle-wars-signup" target="_blank"
+                      rel="noopener noreferrer"
+                      class="meta-link">https://github.com/AadityaDeshmukh-Patil/toggle-wars-signup ↗</a></p>
+                  <p><strong>Official Hackathon Host Repository:</strong> <a
+                      href="https://github.com/Flagsmith/flagsmith" target="_blank" rel="noopener noreferrer"
+                      class="meta-link">https://github.com/Flagsmith/flagsmith ↗</a></p>
+                  <p><strong>Demo Video:</strong> <a
+                      href="https://drive.google.com/file/d/1tu4Cc4NczY1lF6_CzLSxC_3emm744RXa/view?usp=sharing"
+                      target="_blank" rel="noopener noreferrer"
+                      class="meta-link">https://drive.google.com/file/d/1tu4Cc4NczY1lF6_CzLSxC_3emm744RXa/view?usp=sharing
+                      ↗</a></p>
+                </div>
+              </div>
+
+              <div class="inner-card project-card-block" id="project-railcare">
+                <div class="inner-card-head project-card-head">
+                  <h3 class="project-topic">Project 2: RailCare Web Prototype</h3>
+                  <span class="glass-chip">Build What Moves India</span>
+                </div>
+                <div class="project-meta-list">
+                  <p><strong>Problem Statement:</strong> Everyday railway commuters face fragmented access to essential
+                    journey and station assistance information.</p>
+                  <p><strong>Solution Architecture:</strong> Developed an early-stage web prototype structured around
+                    accessible commuter workflows and clean frontend navigation to demonstrate a unified railway
+                    assistance interface.</p>
+                  <p><strong>Tech Stack:</strong> HTML</p>
+                  <p><strong>Individual Contribution:</strong> Designed the interface layout, built the interactive
+                    frontend views, and structured the prototype workflow for the hackathon submission.</p>
+                  <p><strong>Demo Video (Loom):</strong> <a
+                      href="https://www.loom.com/share/4fec8b8973694198bd8b1177e2c4de0e" target="_blank"
+                      rel="noopener noreferrer"
+                      class="meta-link">https://www.loom.com/share/4fec8b8973694198bd8b1177e2c4de0e ↗</a></p>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- ════ Row 05 — Education & Achievements (RIGHT, even) ════ -->
+        <div class="card-slot card-slot--right" id="education-achievements">
+          <svg class="corner-svg corner-tl" width="64" height="64" shape-rendering="crispEdges"
+            xmlns="http://www.w3.org/2000/svg">
+            <rect x="40" y="0" width="8" height="8" fill="#cbd5e1" opacity="0.50" />
+            <rect x="48" y="0" width="8" height="8" fill="#f3d5a5" class="px-shimmer" opacity="0.60" />
+            <rect x="56" y="0" width="8" height="8" fill="#94a3b8" opacity="0.80" />
+            <rect x="48" y="8" width="8" height="8" fill="#94a3b8" opacity="0.38" />
+            <rect x="56" y="8" width="8" height="8" fill="#475569" opacity="0.55" />
+            <rect x="56" y="16" width="8" height="8" fill="#f3d5a5" class="px-shimmer" opacity="0.35" />
+            <rect x="56" y="24" width="8" height="8" fill="#1e293b" opacity="0.22" />
+          </svg>
+          <svg class="corner-svg corner-br" width="64" height="64" shape-rendering="crispEdges"
+            xmlns="http://www.w3.org/2000/svg">
+            <rect x="56" y="40" width="8" height="8" fill="#1e293b" opacity="0.22" />
+            <rect x="56" y="48" width="8" height="8" fill="#f3d5a5" class="px-shimmer" opacity="0.35" />
+            <rect x="48" y="48" width="8" height="8" fill="#94a3b8" opacity="0.38" />
+            <rect x="40" y="56" width="8" height="8" fill="#cbd5e1" opacity="0.50" />
+            <rect x="48" y="56" width="8" height="8" fill="#f3d5a5" class="px-shimmer" opacity="0.60" />
+            <rect x="56" y="56" width="8" height="8" fill="#94a3b8" opacity="0.80" />
+          </svg>
+
+          <article class="glass-row-card" style="--row-index:4; --card-tilt:2deg;">
+            <span class="row-eyebrow">05 · Education &amp; Achievements</span>
+            <h2 class="row-heading">Academic Background &amp; Milestones</h2>
+            <div class="inner-cards">
+              <div class="inner-card">
+                <div class="inner-card-head">
+                  <h3>Education</h3>
+                  <span class="glass-chip">2026 – 2030</span>
+                </div>
+                <ul class="glass-bullets">
+                  <li><strong>B.Tech / Undergraduate in Computer Science, Artificial Intelligence, and Machine
+                      Learning</strong> — Newton School of Technology (NST), Pune (Expected Graduation: 2030)</li>
+                  <li><strong>Higher Secondary (11th &amp; 12th Grade, Information Technology focus)</strong> —
+                    Completed 2026</li>
+                </ul>
+              </div>
+
+              <div class="inner-card">
+                <div class="inner-card-head">
+                  <h3>Achievements &amp; Activities</h3>
+                  <span class="glass-chip">Verifiable</span>
+                </div>
+                <ul class="glass-bullets">
+                  <li><strong>ICPC Regional Preliminary Round Participant</strong> — Competed as part of a three-member
+                    team (November 2026)</li>
+                  <li><strong>ToggleWar Open-Source Hackathon Participant</strong> — Built a Flagsmith-integrated
+                    Flask/SQLite A/B testing prototype (November 2026) | Verification: <a
+                      href="https://github.com/AadityaDeshmukh-Patil/toggle-wars-signup" target="_blank"
+                      rel="noopener noreferrer"
+                      class="meta-link">https://github.com/AadityaDeshmukh-Patil/toggle-wars-signup ↗</a> | Demo Video:
+                    <a href="https://drive.google.com/file/d/1tu4Cc4NczY1lF6_CzLSxC_3emm744RXa/view?usp=sharing"
+                      target="_blank" rel="noopener noreferrer"
+                      class="meta-link">https://drive.google.com/file/d/1tu4Cc4NczY1lF6_CzLSxC_3emm744RXa/view?usp=sharing
+                      ↗</a></li>
+                  <li><strong>"Build What Moves India" Hackathon Participant</strong> — Built the RailCare commuter web
+                    prototype (August 2026) | Verification: <a
+                      href="https://www.loom.com/share/4fec8b8973694198bd8b1177e2c4de0e" target="_blank"
+                      rel="noopener noreferrer"
+                      class="meta-link">https://www.loom.com/share/4fec8b8973694198bd8b1177e2c4de0e ↗</a></li>
+                  <li><strong>Competitive Programming</strong> — Active problem-solver on Codeforces focusing on arrays,
+                    strings, recursion, and number theory (2026) | Verification: <a
+                      href="https://codeforces.com/profile/AadityaDeshmukhPatil" target="_blank"
+                      rel="noopener noreferrer" class="meta-link">https://codeforces.com/profile/AadityaDeshmukhPatil
+                      ↗</a></li>
+                </ul>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- ════ Row 06 — Contact (CENTERED) ════ -->
+        <div class="card-slot card-slot--center" id="contact">
+          <svg class="corner-svg corner-tr" width="64" height="64" shape-rendering="crispEdges"
+            xmlns="http://www.w3.org/2000/svg">
+            <rect x="0" y="0" width="8" height="8" fill="#f3d5a5" class="px-shimmer" opacity="0.70" />
+            <rect x="8" y="0" width="8" height="8" fill="#94a3b8" opacity="0.60" />
+            <rect x="16" y="0" width="8" height="8" fill="#ffffff" opacity="0.30" />
+            <rect x="24" y="0" width="8" height="8" fill="#475569" opacity="0.42" />
+            <rect x="0" y="8" width="8" height="8" fill="#94a3b8" opacity="0.48" />
+            <rect x="8" y="8" width="8" height="8" fill="#475569" opacity="0.35" />
+            <rect x="0" y="16" width="8" height="8" fill="#f3d5a5" class="px-shimmer" opacity="0.30" />
+            <rect x="0" y="24" width="8" height="8" fill="#1e293b" opacity="0.20" />
+          </svg>
+          <svg class="corner-svg corner-bl" width="64" height="64" shape-rendering="crispEdges"
+            xmlns="http://www.w3.org/2000/svg">
+            <rect x="0" y="40" width="8" height="8" fill="#1e293b" opacity="0.20" />
+            <rect x="0" y="48" width="8" height="8" fill="#f3d5a5" class="px-shimmer" opacity="0.30" />
+            <rect x="0" y="56" width="8" height="8" fill="#94a3b8" opacity="0.48" />
+            <rect x="8" y="56" width="8" height="8" fill="#475569" opacity="0.35" />
+            <rect x="16" y="56" width="8" height="8" fill="#ffffff" opacity="0.30" />
+            <rect x="24" y="56" width="8" height="8" fill="#94a3b8" opacity="0.60" />
+            <rect x="32" y="56" width="8" height="8" fill="#f3d5a5" class="px-shimmer" opacity="0.70" />
+          </svg>
+
+          <article class="glass-row-card" style="--row-index:5; --card-tilt:0deg;">
+            <span class="row-eyebrow">06 · Contact</span>
+            <h2 class="row-heading">Profiles &amp; Direct Links</h2>
+            <nav class="connect-grid" aria-label="Contact Links">
+              <a href="https://github.com/AadityaDeshmukh-Patil" target="_blank" rel="noopener noreferrer"
+                class="connect-card">
+                <div class="connect-top">
+                  <span class="connect-name">GitHub</span>
+                  <span class="connect-arrow" aria-hidden="true">↗</span>
+                </div>
+                <span class="connect-handle">@AadityaDeshmukh-Patil</span>
+              </a>
+              <a href="https://www.linkedin.com/in/aaditya-deshmukh-patil-0b302542a" target="_blank"
+                rel="noopener noreferrer" class="connect-card">
+                <div class="connect-top">
+                  <span class="connect-name">LinkedIn</span>
+                  <span class="connect-arrow" aria-hidden="true">↗</span>
+                </div>
+                <span class="connect-handle">aaditya-deshmukh-patil-0b302542a</span>
+              </a>
+              <a href="https://codeforces.com/profile/AadityaDeshmukhPatil" target="_blank" rel="noopener noreferrer"
+                class="connect-card">
+                <div class="connect-top">
+                  <span class="connect-name">Codeforces</span>
+                  <span class="connect-arrow" aria-hidden="true">↗</span>
+                </div>
+                <span class="connect-handle">@AadityaDeshmukhPatil</span>
+              </a>
+              <div class="connect-card connect-card--email">
+                <div class="connect-top">
+                  <a href="mailto:aadityaudp19@gmail.com" class="connect-email-link">
+                    <span class="connect-name">Email</span>
+                    <span class="connect-arrow" aria-hidden="true">↗</span>
+                  </a>
+                  <button type="button" class="copy-email-btn" id="copyEmailBtn"
+                    aria-label="Copy email address aadityaudp19@gmail.com">
+                    Copy
+                  </button>
+                </div>
+                <a href="mailto:aadityaudp19@gmail.com"
+                  class="connect-handle connect-handle--link">aadityaudp19@gmail.com</a>
+              </div>
+            </nav>
+          </article>
+        </div>
+
+      </div><!-- /feed-col -->
+    </div><!-- /app-feed -->
+  </div><!-- /stage3-overlay -->
+
+  <script src="script.js"></script>
+</body>
+
+</html>
